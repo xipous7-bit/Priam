@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purrfect IT Solutions</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f5f7fb;
+    color:#333;
+}
+
+header{
+    background:#111827;
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+header h1{
+    font-size:42px;
+}
+
+header p{
+    opacity:.85;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+.ticket-box{
+    background:white;
+    border-radius:10px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.ticket-box input,
+.ticket-box textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:6px;
+    border:1px solid #ddd;
+}
+
+.ticket-box button{
+    background:#6366f1;
+    border:none;
+    color:white;
+    padding:12px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.ticket-box button:hover{
+    background:#4f46e5;
+}
+
+.response{
+    margin-top:20px;
+    padding:15px;
+    background:#eef2ff;
+    border-left:4px solid #6366f1;
+    border-radius:6px;
+    opacity:0;
+    transform:translateY(10px);
+    transition:all .5s ease;
+}
+
+.response.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.loading{
+    font-style:italic;
+    opacity:.7;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    font-size:14px;
+    opacity:.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🐾 Purrfect solutions</h1>
+<p>Elite Tech Support Operated Entirely By Cats</p>
+</header>
+
+<div class="container">
+
+<div class="ticket-box">
+<h2>Submit a Support Ticket</h2>
+
+<input type="text" placeholder="Your Name">
+<textarea rows="4" placeholder="Describe your problem..."></textarea>
+
+<button onclick="generateAdvice()">Submit Ticket</button>
+
+<div id="response" class="response"></div>
+
+</div>
+
+</div>
+
+<footer>
+    Made by priam with the help of nothing
+</footer>
+<script>
+
+const advice = [
+"Have you tried sitting on the keyboard?",
+"Please unplug the universe and plug it back in.",
+"Knock the mouse off the desk and try again.",
+"Walk across the keyboard slowly for best results.",
+"Stare at the screen until the problem feels judged.",
+"Sleep on the laptop for at least 4 hours.",
+"Try turning it off, ignoring it, and taking a nap.",
+"Push random keys while maintaining eye contact.",
+"Have you tried blaming the dog?",
+"Please chase the cursor until it stops moving."
+];
+
+function generateAdvice(){
+
+const response = document.getElementById("response");
+
+response.classList.remove("show");
+response.innerHTML = "<span class='loading'>🐱 Cats are investigating your problem...</span>";
+
+setTimeout(() => {
+
+const randomAdvice = advice[Math.floor(Math.random()*advice.length)];
+
+response.innerHTML = "🧾 <strong>Official Cat Response:</strong><br>" + randomAdvice;
+
+response.classList.add("show");
+
+}, 1200);
+
+}
+
+</script>
+
+</body>
+</html>
